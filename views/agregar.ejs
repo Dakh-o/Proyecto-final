@@ -1,0 +1,56 @@
+<%- include("partials/header") %>
+
+<nav class="blue">
+  <div class="nav-wrapper container">
+    <a href="/lista" class="brand-logo">Agregar Usuario</a>
+  </div>
+</nav>
+
+<div class="container" style="margin-top:30px;">
+  <div class="row">
+    <div class="col s12 m8 offset-m2">
+      <div class="card">
+        <div class="card-content">
+          <form id="form-agregar" action="#" method="post">
+            <div class="input-field">
+              <input id="nombre" name="nombre" type="text" required>
+              <label for="nombre">Nombre</label>
+            </div>
+            <div class="input-field">
+              <input id="correo" name="correo" type="email" required>
+              <label for="correo">Correo</label>
+            </div>
+
+            <div class="center">
+              <button class="btn green" id="btnGuardar">Guardar</button>
+              <a href="/lista" class="btn red">Cancelar</a>
+            </div>
+          </form>
+          <p class="small">Nota: al guardar, se usa AJAX y vuelve a la lista automáticamente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('form-agregar').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const nombre = document.getElementById('nombre').value;
+  const correo = document.getElementById('correo').value;
+
+  const res = await fetch('/api/lista', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nombre, correo })
+  });
+  const data = await res.json();
+  if (data.success) {
+    window.location.href = '/lista';
+  } else {
+    M.toast({html: 'Error al guardar'});
+  }
+});
+</script>
+
+<%- include("partials/footer") %>

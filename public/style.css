@@ -1,0 +1,56 @@
+/* ============================
+   ESTILOS GENERALES
+============================ */
+
+body {
+  background-color: #f3f3f3;
+}
+
+/* ============================
+   TABLAS
+============================ */
+
+table.highlight tbody tr:hover {
+  background-color: #e3f2fd !important;
+}
+
+td input {
+  margin: 0 !important;
+}
+
+/* Botones dentro de la tabla */
+table .btn-small {
+  margin-right: 5px;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+
+nav .brand-logo {
+  font-weight: 600;
+}
+
+/* ============================
+   TARJETAS / FORMULARIOS
+============================ */
+
+.card {
+  border-radius: 10px !important;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+/* ============================
+   ESPECIALES
+============================ */
+
+.editando {
+  background-color: #fff3e0 !important;
+}
+
+input:disabled {
+  background-color: #ececec !important;
+}
